@@ -1,0 +1,343 @@
+
+
+:root {
+ 
+    --bg-check-1: #F4A657; 
+    --bg-check-2: #EE9849; 
+    --panel-red: #BD2A27;  
+    --btn-orange: #EA7C15; 
+    --btn-orange-shadow: #C4620B; 
+    --board-cream: #E5D5BD;
+    --cell-brown: #9E4920;  
+    --cell-brown-hover: #B25A2C;
+    --text-white: #FFFFFF;
+    --text-dark: #5C1010;   
+    --shadow-color: rgba(0, 0, 0, 0.25);
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+
+    background-color: var(--bg-check-1);
+    background-image: 
+        linear-gradient(45deg, var(--bg-check-2) 25%, transparent 25%, transparent 75%, var(--bg-check-2) 75%, var(--bg-check-2)),
+        linear-gradient(45deg, var(--bg-check-2) 25%, transparent 25%, transparent 75%, var(--bg-check-2) 75%, var(--bg-check-2));
+    background-size: 60px 60px;
+    background-position: 0 0, 30px 30px;
+    
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+
+.text-white { color: var(--text-white); }
+.text-dark { color: var(--text-dark); }
+.x-color { color: var(--text-white); }
+.o-color { color: var(--text-white); }
+
+
+.app-container {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    background-color: var(--panel-red);
+    border-radius: 30px;
+    padding: 40px 25px;
+    text-align: center;
+    box-shadow: 15px 15px 30px rgba(0, 0, 0, 0.2), inset -4px -4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow: hidden;
+}
+
+
+.app-header h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-shadow: 3px 3px 0px rgba(0,0,0,0.15);
+}
+
+/* Screens */
+.screen {
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+    animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.screen.active {
+    display: flex;
+}
+.hidden { display: none !important; }
+
+/* Inputs */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-bottom: 15px;
+}
+.input-group label {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+.input-group input {
+    padding: 14px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 15px;
+    background-color: var(--board-cream);
+    color: var(--text-dark);
+    font-weight: 700;
+    outline: none;
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+    transition: box-shadow 0.3s;
+}
+.input-group input:focus {
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1), 0 0 0 3px var(--btn-orange);
+}
+.name-inputs {
+    margin-top: 10px;
+    animation: slideDownFade 0.3s ease-out;
+}
+
+.btn {
+    padding: 14px 24px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    background-color: var(--btn-orange);
+    color: var(--text-white);
+    border: none;
+    border-radius: 30px; /* Pill shape */
+    box-shadow: 0 6px 0px var(--btn-orange-shadow), 0 10px 10px rgba(0,0,0,0.2);
+    transition: transform 0.1s, box-shadow 0.1s;
+    text-transform: capitalize;
+}
+
+.btn:hover {
+    filter: brightness(1.05);
+}
+
+.btn:active {
+    transform: translateY(6px);
+    box-shadow: 0 0px 0px var(--btn-orange-shadow), 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-primary {
+    margin-top: 10px;
+    width: 100%;
+    font-size: 1.2rem;
+}
+
+.btn-secondary {
+    background-color: var(--btn-orange);
+    padding: 12px 25px;
+    font-size: 1rem;
+}
+
+/* Game Header / Turn Indicator */
+.turn-badge {
+    display: inline-block;
+    padding: 10px 30px;
+    background-color: var(--btn-orange);
+    border-radius: 30px;
+    box-shadow: 0 4px 0px var(--btn-orange-shadow);
+}
+.turn-badge h2 { 
+    margin: 0; 
+    font-size: 1.3rem; 
+    color: var(--text-white);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Game Board (Cream Box with Brown Cells) */
+.board-container {
+    position: relative;
+    margin: 10px auto;
+    width: 100%;
+    max-width: 320px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background-color: var(--board-cream);
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.cell {
+    aspect-ratio: 1;
+    background-color: var(--cell-brown);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4rem;
+    font-weight: 500;
+    color: var(--text-white); 
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: inset -2px -2px 5px rgba(0,0,0,0.15);
+}
+
+.cell:hover {
+    background-color: var(--cell-brown-hover);
+}
+
+.cell:active {
+    transform: scale(0.95);
+}
+
+.mark-text {
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mark-icon {
+    width: 60%;
+    height: 60%;
+    object-fit: contain;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cell.win-highlight {
+    animation: pulseGlow 1s infinite alternate;
+    z-index: 2;
+}
+
+/* Scoreboard */
+.scoreboard {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.score-card {
+    flex: 1;
+    background-color: var(--btn-orange);
+    border-radius: 15px;
+    padding: 15px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 0px var(--btn-orange-shadow);
+}
+
+.draws-card {
+    background-color: rgba(234, 124, 21, 0.5); 
+    box-shadow: none;
+}
+
+.score-name {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+.score-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+}
+
+.score-number {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--text-white);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Fixed Full-Screen Overlay inside the Red Panel */
+.overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(189, 42, 39, 0.95); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    border-radius: 30px; 
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease-out;
+    padding: 20px;
+}
+
+.overlay-content {
+    width: 100%;
+    text-align: center;
+    animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.overlay-content h2 {
+    font-size: 2.8rem;
+    color: var(--text-white);
+    margin-bottom: 30px;
+    line-height: 1.1;
+    text-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+}
+
+.overlay-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes slideDownFade {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}
+@keyframes popIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    70% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+@keyframes pulseGlow {
+    0% { background-color: var(--cell-brown); }
+    100% { background-color: var(--btn-orange); transform: scale(1.05); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 450px) {
+    .app-container { padding: 30px 15px; border-radius: 20px; }
+    .app-header h1 { font-size: 2.5rem; }
+    .cell { font-size: 3rem; }
+    .board-container { max-width: 280px; }
+    .btn { font-size: 1rem; padding: 12px; }
+    .score-number { font-size: 1.5rem; }
+}
